@@ -29,7 +29,7 @@ class Tree {
 > 4. `Level Order`
 
 ### In Order
-> In Order traverses the tree by recursing through the left node subtree, then the root, then the right node subtree. (Left, Root, Right). Note that an In Order traversal provides the nodes in **increasing** order.
+> In Order traverses the tree by recursing through the left node subtree, then the root, then the right node subtree. (Left, Root, Right). Note that an In Order traversal provides the nodes in **increasing** order. This is like reading the inputs from left to right of a sorted array.
 
 The inOrder traveral function is implemented as follows:
 ```cpp
@@ -47,14 +47,14 @@ void inOrder(Node* nd)
 Where the `visit` function will carry out whatever the purpose of the traversal is.
 
 ### Pre Order
-> Pre Order traverses the tree by visiting first the root node, but then *recursing* into the left and right *subtrees*. (Root, Left, Right)
+> Pre Order traverses the tree by visiting first the root node, but then *recursing* into the left and right *subtrees*. (Root, Left, Right). This is like starting at the root then recursing into the left subtree then the right. 
 
 ![[Pasted image 20260528001209.png]]
 
 In the above example, the order is 17 -> 13 -> 9 -> 11 -> 27 -> 20 -> 39.
 
 ### Post Order
-> Post Order traverses the tree by recursing through the left *subtree*, then the right *subtree*, and then the root node. (Left, Right, Root)
+> Post Order traverses the tree by recursing through the left *subtree*, then the right *subtree*, and then the root node. (Left, Right, Root). 
 
 ![[Pasted image 20260528001354.png]]
 
