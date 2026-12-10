@@ -13,7 +13,7 @@ That is to say that for every open cover of $K$, (a collection of open sets such
 
 ### Lemma: In any HTS every finite set is compact.
 
-If $K = \{ x_{1}, x_{2}, \cdots, x_{N} \}$ and $K \subseteq \mathscr{G}$ then $\mathscr{G}$ is an open cover for $K$. So every $x_{i}\in K$ must be contained in some $G \in \mathscr{G}$. If $x_{i}\in G_{i}$ then $K \subseteq \bigcup_{n=1}^N G_{n}$ is a finite subcover so $K$ is compact.
+If $K = \{ x_{1}, x_{2}, \cdots, x_{N} \}$ and $K \subseteq \bigcup \mathscr{G}$ then $\mathscr{G}$ is an open cover for $K$. So every $x_{i}\in K$ must be contained in some $G \in \mathscr{G}$. If $x_{i}\in G_{i}$ then $K \subseteq \bigcup_{n=1}^N G_{n}$ is a finite subcover so $K$ is compact.
 
 ## Not Compact
 A set $X$ is not compact when there exists an open cover of $X$ with no finite subcover. For example, $(\mathbb{R}, |\cdot|)$ is not compact. Neither is $\mathbb{Z}$.
@@ -23,7 +23,7 @@ Moreover, in $(R, |\cdot|)$ the set $S = \left\{  \frac{1}{n}:n \in \mathbb{N}  
 ## For any convergent sequence in (X, d), the closure of its range is compact
 
 ## Every compact set in a HTS is closed
-This uses HTS axiom 4 such that if $x \ne y$ then there exists open sets $U,V$ so $U \in \mathcal{N}(x)$, $V \in\mathcal{V}(y)$ and $U \cap V= \emptyset$.
+This uses HTS axiom 4 such that if $x \ne y$ then there exists open sets $U,V$ so $U \in \mathcal{N}(x)$, $V \in\mathcal{N}(y)$ and $U \cap V= \emptyset$.
 
 ## In $(X \mathscr{T})$ if $K$ is compact and $F$ is closed then $K \cap F$ is compact
 Find the finite subcover of $K$ to construct a finite subcover of $K \cap F$.
