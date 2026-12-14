@@ -8,7 +8,7 @@
 
 2. The `&` symbol denotes the address of something
 
-3. The `*` symbol is used to declare a pointer. And when not used to declare a pointer, it is used to dereference a pointer. This just means it gets the value at the address the pointer points to.
+3. The `*` symbol is used to declare a pointer. And when not used to declare a pointer, it is used to dereference a pointer. This just means it gets the value at the address the pointer points to. (access the memory at that address)
 
 ## Java Vs C
 > Arrays in Java are allocated dynamically using `new`. But, arrays in C can be static or dynamic. For example, `int bst[10]` is a static array. C can also store pointers to static arrays: `int *bptr = &bst[0]`. Note that here we dont need the `&` actually because the name of an array is treated as the array address already. Finally, in C we can store pointers to arrays allocated dynamically using `malloc`: `int *bdyn = malloc(10 * sizeof(int));`. Here we are using `sizeof` to avoid hard-coding any sizes that might change. 
@@ -28,7 +28,7 @@
 ### Access
 ![[Pasted image 20261006223318.png]]
 
-Array access via a pointer to an array requires an additional load instruction. This is because the pointer we are using is itself just an address to what its pointing to. So, we need to first load the pointer's address into memory, then read the value at that address (the base address of our array), then we can finally use the base address of our array to store `r[1]`.
+Array access via a pointer to an array requires an additional load instruction. This is because the pointer we are using is itself just an address to what its pointing to. So, we need to first load the pointer's address from memory into a register, then access the memory address stored in that register (the base address of our array), then we can finally use the base address of our array to store `r[1]`.
 
 ![[Pasted image 20261006223549.png]]
 

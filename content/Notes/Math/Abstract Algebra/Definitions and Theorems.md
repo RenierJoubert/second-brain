@@ -278,7 +278,3 @@ Let $G$ be a finite group and $H \leq G$. Then $|G|=[G:H]|H|$. This implies the 
 - The order of a subgroup must divide the group.
 - The order of $g \in G$ must divide $|G|$, because $\langle g \rangle \leq G$.
 - If $G$ has prime order, then it must be cyclic and $\langle g \rangle = G$.
-
-2. Homework questions:  
-- Homework 6: Questions 2,3,4.  
-- Homework 7: Questions 1,2,3.

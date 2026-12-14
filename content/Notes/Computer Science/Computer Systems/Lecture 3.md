@@ -9,13 +9,13 @@
 Things known at compilation time are called **static**. Things that can be determined only at runtime are called **dynamic**.
 
 ## RISC Vs CISC
-> The RISC design philosophy is centered around having as few and simple instructions as possible. Whereas CISC thinks having more instructions that are more complex so that the compilers can be simpler.
+> The RISC design philosophy is centered around having as few and simple instructions as possible. Whereas CISC prefers having more instructions that are more complex so that the compilers can be simpler.
 
 ## An Instruction For Adding
 
 > To add two variables we need the addresses of the two variables being added, and the address of where to store the result. These are stored using 32 bits for each address (modern addresses use 64). The *operation code* for this instruction is at the start of the three addresses. 
 
-!! put in slide.
+![[Pasted image 20261213194112.png]]
 
 ### Memory Access Is Slow
 

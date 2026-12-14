@@ -1,6 +1,6 @@
 #cs #ComputerSystems #C #java
 
-\
+
 We use hex for our memory addresses, but sometimes we still need to do arithmetic on them. We can either convert everything to decimal, or do the arithmetic in hex directly which is much faster.
 
 Clicker 1a.2:
@@ -80,6 +80,8 @@ In assembly for a bit inversion on `a` we can just write `not a`. This is equiva
 
 Note that when we use `0xFF` the other two hexits are assumed to be zero, they are just not filled in. Namely, `OxFF = 0x00FF`.
 
+Also keep in mind the note that these bitwise operations take in four byte operands, so a value less than 4 bytes will be promoted to 4 bytes before the operation occurs (it could be sign extended).
+
 ## Some Examples
 
 ![[Pasted image 20261006203725.png]]
@@ -89,3 +91,9 @@ Note that when we use `0xFF` the other two hexits are assumed to be zero, they a
 ![[Pasted image 20261006203806.png]]
 
 ![[Pasted image 20261006203849.png]]
+
+
+> [!warning] Right shifting and extending
+> Remember that when you bit shift an integer to the right, because integers are signed, this means the new bits on the left will be 1-extended if the integer has a leading 1. 
+
+
