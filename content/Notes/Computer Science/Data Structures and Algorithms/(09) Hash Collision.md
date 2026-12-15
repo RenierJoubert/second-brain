@@ -63,7 +63,7 @@ Because of this we need to base the table size on the largest number of possible
 In the above example, the left side corresponds to the worst-case distribution, and the right represents the best-case.
 
 ## Double Hashing
-> In linear probing, the probe sequence is independent of the key. But, **double hashing can produce a key-dependent** probe sequence. Namely, a second has function $h_{2}$ determines the probe sequence.
+> In linear probing, the probe sequence is independent of the key. But, **double hashing can produce a key-dependent** probe sequence. Namely, a second hash function $h_{2}$ determines the probe sequence.
 
 In general, the second hash function must:
 - $h_{2}(\text{key})\neq 0$

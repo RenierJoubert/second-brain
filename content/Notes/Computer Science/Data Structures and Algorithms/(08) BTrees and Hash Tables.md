@@ -14,13 +14,13 @@ AVL trees are convenient because their rotation invariant property can guarantee
 
 Generally, for large data sets, disk access dominates runtime.
 
-Hypothetically, suppose if we had a very large data set stored in a BST, so large such that we cannot fit the entire tree in RAM and must reside on the disk. Different levels of memory of accessed in *blocks*, and for disk memory the block unit is called a **page**, and BST nodes may reside in different blocks, and a tree operation involving many nodes could require many expensive *disk seeks*. Hence, **to maximize our search our goal is to put more relevant data together in a single block, so it can be retrieved in a sing disk access**.
+Hypothetically, suppose if we had a very large data set stored in a BST, so large such that we cannot fit the entire tree in RAM and must reside on the disk. Different levels of memory is accessed in *blocks*, and for disk memory the block unit is called a **page**, and BST nodes may reside in different blocks, and a tree operation involving many nodes could require many expensive *disk seeks*. Hence, **to maximize our search our goal is to put more relevant data together in a single block, so it can be retrieved in a sing disk access**.
 
 ## B-tree Nodes
 We know that a binary search tree node has 1 key and up to 2 children, making a 2-ary tree. What if we extended this to 3 children with two keys? Well that would look something like this:
 ![[Pasted image 20260619234446.png]]
 
-The **branching factor** of a tree is the maximum number of children a node can have, for example the ternary tree on the right has a branching factor of 3. So how do we choose a suitable `m`? Well ideally the size of our B-tree is maximized to the fill a disk block, namely, the maximum total amount transportable in one trip.
+The **branching factor** of a tree is the maximum number of children a node can have, for example the ternary tree on the right has a branching factor of 3. So how do we choose a suitable `m`? Well ideally the size of our B-tree is maximized to the fill a disk block, namely, the maximum total amount transportable in one trip. Because they are maximized to fill a block, the number of disk reads is bounded by the same upper bound as the height of the tree: $O(\log_{m}n)$.
 
 ## Properties of B-trees
 A B-tree of order `m` is an **ordered** m-ary tree such that:
@@ -160,3 +160,4 @@ For example, a simple but effective hash function is as follows:
 - $h(x)=x \pmod{tablesize}$
 - Where the tablesize is the first prime number larger than twice the size of the number of expected values (this wastes at least half of our array capacity, but we'll see later why this is good).
 
+By making the table size prime we limit many different keys all mapping to the same values. This is because if the table size was composite then keys that follow a pattern could be congruent to each other modulo the table size (ie keys that all are a multiple of a factor of the table size), increasing collisions. Whereas when the table size is prime, keys will be more evenly distributed.
