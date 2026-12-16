@@ -59,9 +59,10 @@ Allocation and deallocation of activation frames resembles a stack:
 ![[Pasted image 20261111204021.png]]
 
 ## The Stack
+
 ![[Pasted image 20261111204222.png]]
 
-Basically, the stack is just a part of the heap, and we navigate the stack using the register `r5`, this is called the **stack pointer** and it points to the base address of the current frame which is on the top of the stack.
+Basically, the stack is just a part of the heap (a separate region), and we navigate the stack using the register `r5`, this is called the **stack pointer** and it points to the base address of the current frame which is on the top of the stack.
 
 Note that the stack moves from higher addressed down to lower address, so as the stack gets fuller the stack pointer will decrease. 
 

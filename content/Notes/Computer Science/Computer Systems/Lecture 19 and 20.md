@@ -82,7 +82,7 @@ Generally spinlocks are necessary and they are not absurdly inefficient as long 
 
 ![[Pasted image 20261214200427.png]]
 
-With blocking locks we can essentially put our inefficient and wasteful threads in time out until their locks are freed. This way we do not need to repeatedly check if the lock is free. Namely, if a thread attempts to acquire a held lock, it will be blocked and sent to a special queue: **the waiting queue for that specific lock**. Then, whenever the thread holding that lock dies, it will release the lock and unblock the the first thread in the waiting queue adding it to the ready queue. 
+With blocking locks we can essentially put our inefficient and wasteful threads in time out until their locks are freed. This way we do not need to repeatedly check if the lock is free. Namely, if a thread attempts to acquire a held lock, it will be blocked and sent to a special queue: **the waiting queue for that specific lock**. Then, before the thread holding that lock dies, it will release the lock and unblock the the first thread in the waiting queue adding it to the ready queue. 
 
 We can also apply this logic to events and not just locks. That is, we can put waiting threads into a waiting queue for a specific event (blocking them), then using the event signal to unblock those threads and move them to the ready queue.
 
@@ -164,5 +164,5 @@ CX works if and only if there is a single CX thread, because it uses `if` instea
 
 ![[Pasted image 20261214213312.png]]
 
-## Disk Reads
+
 

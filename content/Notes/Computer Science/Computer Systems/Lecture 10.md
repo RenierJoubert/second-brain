@@ -97,6 +97,10 @@ Note that each `p` is 1 signed byte, so its value is `[-128, 127] = 1000 0000 - 
 
 In this clicker, our instruction code begins at 0x10, the instruction bgt is two bytes so our PC is two bytes after at 0x12. We want to jump to L1 if the conditional holds which is at 0x20, so the offset from our current position is 0x20-0x12 = 14 in base 10, chopping off the last bit we get `p = 14/2 = 7`. So, our instruction is 0xa0 0x07.
 
+![[Pasted image 20261215195415.png]]
+
+Remember that the highest address we can jump to is calculated after we account for the instructions. Namely, even though `br loop` begins at `0x1036` the instructions are still 2 bytes so after we read those the PC is at `0x1038` and we add `127 * 2` to that.
+
 ![[Pasted image 20261102232531.png]]
 
 Here we want to branch to `loop`. We are told that each instruction is 2 bytes, so the offset is -10 bytes from our current PC after branch. So `p = -10/2 = -5` which is 0xfb. Hence our instruction in machine code is 0x80 0xfb

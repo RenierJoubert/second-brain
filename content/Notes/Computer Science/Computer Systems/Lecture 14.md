@@ -82,7 +82,7 @@ With double indirect jumps, instead of first loading the function pointer into a
 
 ![[Pasted image 20261112223053.png]]
 
-I like to think of this as calling the function at offset `o` starting at base stored in memory at the address in `r[t]`.
+I like to think of this as calling the function at offset `o` starting at base stored address stored in `r[t]`.
 
 ## Generic Functions
 

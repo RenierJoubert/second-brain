@@ -6,7 +6,7 @@ We use hex for our memory addresses, but sometimes we still need to do arithmeti
 Clicker 1a.2:
 	Object A is at address 0x10d4 and object B at 0x1110. They are stored contiguously in memory. How big is A in bytes?
 
-We can either subtract them in hex, or do twos complement and add them. Taking two's complement in hex is actually very easy: just divide the table in two and map the hex digit to the mirror digit across the table. For example, 0 goes to 15, and 7 goes to 8.
+We can either subtract them in hex, or do twos complement and add them. Taking two's complement in hex is actually very easy: just divide the table in two and map the hex digit to the mirror digit across the table. For example, 0 goes to 15, and 7 goes to 8, after add 1 to the final result when you do this for every hexit.
 
 With the first method we do 0x1110 - 0x10d4. Subtracting the first digits we get C because 16 - 4 is 12. 1 - d is 3.  1 - 0 is 0 and 1 - 1 is 0. We get 0x003C. This equivalent to $3 \cdot 16 + 12 = 60$ Hence A is 60 bytes. 
 
@@ -37,14 +37,14 @@ PS: memory stores bytes, and these are interpreted by some CPUs as big endian or
 
 > Requiring addresses to be **aligned** is better for hardware. 
 
-We fit things nicely to maximize our memory usage, this is called **alignment**. An aligned address is an address whose numeric value is a multiple of the object size that it stores. But, this gets more complicated later on when we are working with data types that store objects of different sizes...
+We fit things nicely so our memory accesses are organized and more efficient, this is called **alignment**. An aligned address is an address whose numeric value is a multiple of the object size that it stores. But, this gets more complicated later on when we are working with data types that store objects of different sizes. When aligning our data in memory we sometimes have to use padding between objects in memory which does cost memory.
 
-A nice trick to quickly check if a base two number is divisible by a power of two is to check how many zeroes it ends in. For example, if it's divisible by 2 it ends in only 1 zero, but it will end in 3 zeroes if its divisible by 8. To check hex we can just look at the table.
+A nice trick to quickly check if a base two number is divisible by a power of two is to check how many zeroes it ends in. For example, if it's divisible by 2 it ends in at least one zero, but it will end in at least 3 zeroes if its divisible by 8. To check hex we can just look at the table.
 ![[Pasted image 20261005234532.png]]
 ## Changing Data Types
 > We can **extend** an integer wherein we increase the number of bytes used to store it.
 
-Take `byte b = -6` this is stored at the following 8 bits: `11111010`. But, `int i = b` is stored as `1111111111111111111111111111010`.
+Take `byte b = -6` this is stored at the following 8 bits: `11111010`. But, `int i = b` is stored as `11111111111111111111111111111010`.
 
 We can either perform a **signed** extension, or a **zero** extension. In Java many primitive types are signed, whereas in C data types can be unsigned. 
 

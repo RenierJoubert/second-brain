@@ -124,7 +124,7 @@ This repeats until our partially ordered property holds:
 > To create a heap we need to first create an empty heap, then for each item, insert it into the heap. Ultimately the cost of this comes out to $O(n\log n)$ as are iterating over an unordered array of size $n$ and inserting them with a complexity of $O(\log n)$. But is there a better way?
 
 ## Floyd's Method
-Starting with an un-ordered array we can use *Floyd's method*, that is we can create a heap from an unordered array by repeatedly calling heapify-down on the elements in the upper half of the array (left half) because the lower half are leaf nodes which are already heaps, hence we start with index $\left\lfloor\frac{n-1}{2}\right\rfloor$ (the last non-leaf node, 0-indexed) and work up to index 0 (the root). Note: in C++ this is `(size - 1) / 2` using integer division. 
+Starting with an un-ordered array we can use *Floyd's method*, that is we can create a heap from an unordered array by repeatedly calling heapify-down on the elements in the upper half of the array (left half) because the lower half are leaf nodes which are already heaps, hence we start with index $\left\lfloor\frac{n-1}{2}\right\rfloor$ (the last non-leaf node, 0-indexed) and work up to index 0 (the root). Note: in C++ this is `(size - 1) / 2` using integer division so its automatically takes the **floor** of the result.
 
 This can be demonstrated as follows (note we start at index 6 as this is the middle of the array)
 ![[Pasted image 20260623193957.png]]

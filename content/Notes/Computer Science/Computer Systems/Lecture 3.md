@@ -42,6 +42,6 @@ Things known at compilation time are called **static**. Things that can be deter
 
 
 ### Representing Instruction Semantics
-> We use RTL (right to left) to interpret CPU instructions. The syntax is as follows: each line is of the form LHS <- RHS. The LHS is a memory or register that receives a value. RHS is a constant, memory, register, or expression on two registers. 
+> We use RTL to interpret CPU instructions and these instructions are read right to left. The syntax is as follows: each line is of the form LHS <- RHS. The LHS is a memory or register that receives a value. RHS is a constant, memory, register, or expression on two registers. 
 
 ![[Pasted image 20261006210409.png]]
