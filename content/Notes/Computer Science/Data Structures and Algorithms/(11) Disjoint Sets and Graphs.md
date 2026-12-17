@@ -25,7 +25,7 @@ Here the **representative member** is the first element in the array that corres
 - Here the cost of `Find()` is $O(1)$, and the cost of `Union()` is $\Theta(n)$, as you need to iterate over the entire array to locate all elements in the *two* merging sets and update their values. This $\Theta(n)$ is not very desirable so can we do better? 
 
 ### Using a better structure
-> We can use *Uptrees*, wherein a node point to **it's parent**. This implementation is still array based, but **the representative member is the root of the tree**
+> We can use *Uptrees*, wherein a node points to **it's parent**. This implementation is still array based, but **the representative member is the root of the tree**
 
 - If the array value is -1 then the index is a root node
 - Otherwise the array value is the index's parent.
@@ -33,6 +33,24 @@ Here the **representative member** is the first element in the array that corres
 
 
 ![[Pasted image 20260609231115.png]]
+
+Here the array is called `parent`, and it is a *member variable* of the `DisjointSets` class:
+```cpp
+class DisjointSets {
+public:
+	void MakeSet(int n);
+	int Find(int x);
+	void Union(int x, int y);
+
+private:
+	vector<int> parent; // parent[x] is the parent of x, or negative if x is a root
+};
+
+void DisjointSets::MakeSet(int n) {
+	parent = vector<int>(n, -1); // every node starts as its own root
+}
+```
+Since `parent` belongs to the object and not to any one function, it is not lost when a function returns. Namely, `Find()` and `Union()` both work on the same array.
 
 
 > [!Question] So how do our operations differ? 
@@ -65,9 +83,9 @@ The running time here depends on the *height* of the trees in the disjoint set, 
 - Union by height - attach root of shorter tree to root of taller tree
 - Union by size -
 
-In union by height, to determine the height of the root; because a single node has a height of 0, we add 1 to the height and take the negative, such that $\text{root node value} = -(height + 1)$. Then, whatever root is *more* negative is considered the *taller* tree.
+In union by height, to determine the height of the root; because a single node has a height of 0, we add 1 to the height and take the negative, such that $\text{root node value} = -(height + 1)$. Then, whatever root is *more* negative is considered the *taller* tree. We then set the value of the shorter tree's root to the index of the taller tree's root.
 
-In union by size we want to merge the smaller tree into the larger tree, such that we attach the root of the smaller tree to the root of the larger tree. This aims to minimize the increased distance from the root for as many nodes as possible. Here the root nodes value is the negative of the number of nodes in the tree, where the more negative value is considered the larger tree.
+In union by size we want to merge the smaller tree into the larger tree, such that we attach the root of the smaller tree to the root of the larger tree. This aims to minimize the increased distance from the root for as many nodes as possible. Here the root nodes value is the negative of the number of nodes in the tree, where the more negative value is considered the larger tree. We do this by setting the value of the smaller tree's root to the index of the larger tree's root.
 
 **Both schemes guarantee that the height of the tree is $\Theta(\log n)$.**
 
@@ -77,11 +95,13 @@ In union by size we want to merge the smaller tree into the larger tree, such th
 
 ## Path Compression
 
-> During a `find()` operation we follow a path up the tree through a sequence of nodes, where each lookup is $O(1)$ as we are using an array. Using *path compression* we add an additional $O(1)$ operation for each entry we process and set the parent of each node along the path to the root found at the end of the path. 
+> During a `find()` operation we follow a path up the tree through a sequence of nodes, where each lookup is $O(1)$ as we are using an array. Using *path compression* we add an additional $O(1)$ operation for each entry we process and set the parent of each node along the path to the root found at the end of the path. This is memoization!!
+
+In essence, the first `find()` pays for the full walk up to the root, then saves the answer so that the next `find()` on any of those nodes is a single step. In the image above, `Find(5)` walks $5 \to 10 \to 4 \to 7$, then sets the parent of 5, 10 and 4 to 7. Note that 11 is not on the path so its parent is still 5, but it is now 2 steps from the root instead of 4.
 
 
 > [!Danger] Path compression 
-> Note that this is only possible using union by size. **Not**, union by height.
+> Note that this is only possible using union by size. **Not**, union by height. This is because compression can change the height of a tree without updating the height stored at the root, whereas the number of nodes in the tree stays the same.
 
 
 > [!Question] Path compression implementation 
@@ -98,9 +118,15 @@ int DisjointSets::Find(int x) {
 ```
 
 
-This is much better, as whenever we call `find()` again in the future, all nodes we have already visited will already point to their respective root node, instead of their parent.
+The only change is the `parent[x] =` in the last line. Namely, `Find(parent[x])` recurses until it reaches the root, then as each call returns, the root is saved as the parent of $x$ and passed back to the previous call.
 
-Our `find()` function now has a running time of $\Theta(\log n)$, as
+This is much better, as whenever we call `find()` again in the future, all nodes we have already visited will already point to their respective root node, instead of their parent. If a later union attaches that root to another tree, the nodes still point to an ancestor, so `find()` still works and will compress the path again.
+
+Our `find()` function now has a worst case running time of $\Theta(\log n)$, as the work done depends on the height $h$ of the tree, such that:
+$$
+T(0) = 1, \quad T(h) = 1 + T(h - 1) \implies T(h) \in \Theta(h)
+$$
+where union by size guarantees that $h$ is at most $\log n$. For example, calling `Find(3)` below sets the parent of 3, 12, 1 and 10 to the root 2:
 
 ![[Pasted image 20260609231231.png]]
 
@@ -125,6 +151,22 @@ Hence this function is extremely slow growing and very close to $O(1)$.
 
 Thus in an uptree implementation of disjoint sets that uses **smart union find with path compression** with:
 > Any sequence of $m$ union and find operations results in a worse case running time of $m\log*(n)$ where $n$ is the number of elements, but each operation has an *amortized* time complexity of $O(\log*(n))$ over a sequence.
+
+Namely, we have $m$ operations with a total cost of $O(m\log*(n))$, so the cost per operation is:
+$$
+\frac{O(m\log*(n))}{m} = O(\log*(n))
+$$
+
+Note that a single `find()` can still cost $\Theta(\log n)$ if the node is deep in the tree. But that `find()` also compresses the path, so the expensive walk makes the later ones cheap. For example, the first `Find(3)` above takes 4 steps, but calling it again only takes 1. Hence we cannot keep paying the worst case on every operation.
+
+Now, since $\log*(n) \leq 5$ for any $n \leq 2^{65536}$, the total cost is essentially $O(m)$ in practice, that is close to $O(1)$ per operation.
+
+So, the cost of `find()` depends on which improvements we use:
+- Neither: $O(n)$ worst case, as the tree can be a chain
+- Smart union only: $O(\log n)$ worst case
+- Smart union by size and path compression: $O(\log n)$ worst case, but $O(\log*(n))$ amortized
+
+There is also a tighter bound of $O(m\,\alpha(n))$ for the whole sequence, where $\alpha(n)$ is the *inverse Ackermann function*, which grows even slower than $\log*(n)$.
 
 ## Graphs
 > A graph $G$ is a collection of *vertices* (or nodes) connected by *edges*. Namely, a graph is a part of sets such that
@@ -161,7 +203,7 @@ Now, if each edge is an **ordered pair**, that is $(A, B) \neq (B, A)$, then the
 ## Connectivity
 - Undirected graphs are connected if there is a path between any two vertices
 - Directed graphs are strongly connected if there is a directed path from any vertex to any other
-- Digraphs are weakly connected if there is a path between any two vertices, ignoring direction
+- Graphs are weakly connected if there is a path between any two vertices, ignoring direction
 - A complete graph has an edge between *every* pair of vertices
 
 ![[Pasted image 20260609233223.png]]
