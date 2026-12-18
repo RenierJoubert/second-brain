@@ -33,7 +33,7 @@ For example,
 
 The intuition behind the algorithm is as follows:
 - The shortest path from the source vertex to itself is 0
-- The cost of going to an adjacent node is at mode edge weights
+- The cost of going to an adjacent node is at most edge weights
 - The cheapest of these must be the shortest path to that node
 - Update paths for the new node and continue picking the shortest path
 
