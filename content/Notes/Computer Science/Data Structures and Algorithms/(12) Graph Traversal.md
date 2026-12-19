@@ -97,6 +97,24 @@ Now, regarding run time complexity for our operations we see that for:
 
 ![[Pasted image 20260622171408.png]]
 
+Here, we keep the same two hash tables as the adjacency list, but we drop the linked lists between them. So, the vertex table only stores the vertices themselves, and each entry in the edge table stores the two endpoints of that edge. For example, edge $a$ stores $u$ and $v$, and edge $d$ stores $w$ and $z$. If this was a weighted graph, then we could simply store the weight in the edge's entry as well.
+
+In essence, an edge knows its endpoints, but ==a vertex does not know its edges==. Hence, any question about a vertex's neighbours means searching through the entire edge table. Note that hashing does not help us here, as the table is keyed by the edge label and not by its endpoints.
+
+Regarding space complexity, the vertex table takes $\Theta(n)$ and the edge table takes $\Theta(m)$ as each edge stores a constant amount of information, hence the total space usage is $\Theta(n+m)$. This is the same as the adjacency list asymptotically, but with less overhead as there are no linked list nodes.
+
+Now, regarding run time complexity for our operations we see that for:
+1. `insertVertex(vertex v)`
+	Worst case $O(n)$ if we need to resize, otherwise $O(1)$ amortized.
+2. `removeVertex(vertex v)`
+	Removing $v$ from the vertex table is $O(1)$, but we also need to remove every edge incident to $v$, and the only way to find them is to iterate through the edge table, hence we get $\Theta(m)$.
+3. `areAdjacent(vertex v, vertex u)`
+	We need to search the edge table for an entry with endpoints $v$ and $u$, which is $\Theta(m)$ in the worst case, namely when the edge does not exist.
+4. `incidentEdges(vertex v)`
+	$\Theta(m)$ as we need to check the endpoints of every edge, even if $\text{deg}(v)$ is small.
+
+Inserting or removing an edge is just $O(1)$ amortized, as we only add or remove a single entry in the edge table. So, the edge list works well when we only care about the edges as a whole and not about neighbours, such as in [[(13) Spanning Trees and Topo Sort|Kruskal's algorithm]] where we go through the edges in order of weight. However, it is a poor choice for BFS and DFS, as we would need to call `incidentEdges` on every vertex, resulting in $\Theta(nm)$ rather than $\Theta(n+m)$.
+
 ## Graph Implementation Performance
 ![[Pasted image 20260622171453.png]]
 
