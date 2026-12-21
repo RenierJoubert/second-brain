@@ -5,13 +5,13 @@
 Separating the heat equation $u_t = \alpha^2u_{xx}$ always produces the same spatial problem, $X'' + \mu^2X = 0$, plus two BCs. Only five kinds of BCs come up in this course, so it's worth knowing all five answers.
 
 ## The five problems
-| BCs on $X$ | Physical setup | $\mu_n$ | $X_n$ | $n$ |
-|---|---|---|---|---|
-| $X(0) = X(L) = 0$ | both ends in ice (Dirichlet) | $\frac{n\pi}{L}$ | $\sin\mu_nx$ | $1, 2, \dots$ |
-| $X'(0) = X'(L) = 0$ | both ends insulated (Neumann) | $\frac{n\pi}{L}$ | $1$ and $\cos\mu_nx$ | $0, 1, \dots$ |
-| $X(-L) = X(L)$, $X'(-L) = X'(L)$ | thin ring (periodic) | $\frac{n\pi}{L}$ | $1$, $\cos\mu_nx$, $\sin\mu_nx$ | $0, 1, \dots$ |
-| $X(0) = 0$, $X'(L) = 0$ | ice at $0$, insulated at $L$ (mixed A) | $\frac{(2n-1)\pi}{2L}$ | $\sin\mu_nx$ | $1, 2, \dots$ |
-| $X'(0) = 0$, $X(L) = 0$ | insulated at $0$, ice at $L$ (mixed B) | $\frac{(2n-1)\pi}{2L}$ | $\cos\mu_nx$ | $1, 2, \dots$ |
+| BCs on $X$                       | Physical setup                         | $\mu_n$                | $X_n$                           | $n$           |
+| -------------------------------- | -------------------------------------- | ---------------------- | ------------------------------- | ------------- |
+| $X(0) = X(L) = 0$                | both ends in ice (Dirichlet)           | $\frac{n\pi}{L}$       | $\sin\mu_nx$                    | $1, 2, \dots$ |
+| $X'(0) = X'(L) = 0$              | both ends insulated (Neumann)          | $\frac{n\pi}{L}$       | $1$ and $\cos\mu_nx$            | $0, 1, \dots$ |
+| $X(-L) = X(L)$, $X'(-L) = X'(L)$ | thin ring (periodic)                   | $\frac{n\pi}{L}$       | $1$, $\cos\mu_nx$, $\sin\mu_nx$ | $0, 1, \dots$ |
+| $X(0) = 0$, $X'(L) = 0$          | ice at $0$, insulated at $L$ (mixed A) | $\frac{(2n-1)\pi}{2L}$ | $\sin\mu_nx$                    | $1, 2, \dots$ |
+| $X'(0) = 0$, $X(L) = 0$          | insulated at $0$, ice at $L$ (mixed B) | $\frac{(2n-1)\pi}{2L}$ | $\cos\mu_nx$                    | $1, 2, \dots$ |
 
 Each mode decays like $T_n = e^{-\alpha^2\mu_n^2t}$, so
 $$
